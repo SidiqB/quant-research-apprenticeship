@@ -7,6 +7,7 @@ The emphasis is on reproducible experiments, correct information timing and expl
 
 | Date | Completed work | Evidence |
 |---|---|---|
+| 2026-10-25 | L002e adverse-fill cost attribution | Seven hand reconciliations, three wrong controls, full checks and verified four-page note |
 | 2026-10-19; integrated October 20 | L001f fresh accounting reproduction | Five fresh C++ builds, exact archived results, failure controls and verified four-page note |
 | 2026-10-15; integrated October 17 | L001c account struct | Original hashes verified; exact fresh builds; swapped-field control; verified four-page note |
 | 2026-10-14 | L001b fixed buy and fee equations | Independent cash ledger; two rejected mutations; verified four-page teaching note |
@@ -280,3 +281,14 @@ Run `make cpp-future-invariance`: 340 paired decision comparisons and 360 Decima
 pass across selected valid futures. Three leaking controls and one constant-rule control
 are detected. Production C++ remains unchanged; arbitrary histories are outside this test.
 L002a-d are complete; L002e adverse-fill costs is next. Personal review: Not yet reviewed.
+
+## Adverse-fill costs - October 25
+
+The unchanged C++ order reconciles seven scenarios against hand accounts and Decimal wealth.
+A two-share fill at 52 rather than 50 costs four price units plus fee 3. Wealth at mark 50 is 993;
+at mark 55 it is 1023, including20 from the original holding. Two C++ mutants and one mark
+corruption are detected; full checks pass. Run `make cpp-adverse-fill`.
+See [teaching note](research_log/2026-10-25.md), [results](experiments/portfolio_accounting/adverse_fill_results.json)
+and [validation](reports/milestone/2026-10-25-validation.md).
+L002a-e are complete; next is L002f reproduction. Personal review remains Not yet reviewed;
+foundation and real-data gates remain. No empirical performance claim is made.

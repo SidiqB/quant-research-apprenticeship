@@ -1,0 +1,152 @@
+{
+  "data_kind": "synthetic_fixed_scenarios",
+  "cases": [
+    {
+      "name": "reference_fill",
+      "cash": 800,
+      "shares": 4,
+      "observed_price": 50,
+      "available": 0,
+      "decision": 1,
+      "resolution": 2,
+      "fill_price": 50,
+      "mark": 50,
+      "expected": {
+        "status": "filled",
+        "cash": 697,
+        "shares": 6,
+        "fee": 3,
+        "wealth": 997,
+        "wealth_change": -3,
+        "incremental_vs_no_trade": -3,
+        "execution_cost": 3
+      }
+    },
+    {
+      "name": "adverse_fill",
+      "cash": 800,
+      "shares": 4,
+      "observed_price": 50,
+      "available": 0,
+      "decision": 1,
+      "resolution": 2,
+      "fill_price": 52,
+      "mark": 50,
+      "expected": {
+        "status": "filled",
+        "cash": 693,
+        "shares": 6,
+        "fee": 3,
+        "wealth": 993,
+        "wealth_change": -7,
+        "incremental_vs_no_trade": -7,
+        "execution_cost": 7
+      }
+    },
+    {
+      "name": "favourable_fill",
+      "cash": 800,
+      "shares": 4,
+      "observed_price": 50,
+      "available": 0,
+      "decision": 1,
+      "resolution": 2,
+      "fill_price": 49,
+      "mark": 50,
+      "expected": {
+        "status": "filled",
+        "cash": 699,
+        "shares": 6,
+        "fee": 3,
+        "wealth": 999,
+        "wealth_change": -1,
+        "incremental_vs_no_trade": -1,
+        "execution_cost": 1
+      }
+    },
+    {
+      "name": "higher_mark",
+      "cash": 800,
+      "shares": 4,
+      "observed_price": 50,
+      "available": 0,
+      "decision": 1,
+      "resolution": 2,
+      "fill_price": 52,
+      "mark": 55,
+      "expected": {
+        "status": "filled",
+        "cash": 693,
+        "shares": 6,
+        "fee": 3,
+        "wealth": 1023,
+        "wealth_change": 23,
+        "incremental_vs_no_trade": 3,
+        "execution_cost": 7
+      }
+    },
+    {
+      "name": "lower_mark",
+      "cash": 800,
+      "shares": 4,
+      "observed_price": 50,
+      "available": 0,
+      "decision": 1,
+      "resolution": 2,
+      "fill_price": 52,
+      "mark": 49,
+      "expected": {
+        "status": "filled",
+        "cash": 693,
+        "shares": 6,
+        "fee": 3,
+        "wealth": 987,
+        "wealth_change": -13,
+        "incremental_vs_no_trade": -9,
+        "execution_cost": 7
+      }
+    },
+    {
+      "name": "missing_fill",
+      "cash": 800,
+      "shares": 4,
+      "observed_price": 50,
+      "available": 0,
+      "decision": 1,
+      "resolution": 2,
+      "fill_price": null,
+      "mark": 55,
+      "expected": {
+        "status": "unresolved",
+        "cash": 800,
+        "shares": 4,
+        "fee": 0,
+        "wealth": 1020,
+        "wealth_change": 20,
+        "incremental_vs_no_trade": 0,
+        "execution_cost": null
+      }
+    },
+    {
+      "name": "unaffordable_fill",
+      "cash": 800,
+      "shares": 4,
+      "observed_price": 50,
+      "available": 0,
+      "decision": 1,
+      "resolution": 2,
+      "fill_price": 399,
+      "mark": 55,
+      "expected": {
+        "status": "rejected_by_model",
+        "cash": 800,
+        "shares": 4,
+        "fee": 0,
+        "wealth": 1020,
+        "wealth_change": 20,
+        "incremental_vs_no_trade": 0,
+        "execution_cost": null
+      }
+    }
+  ]
+}

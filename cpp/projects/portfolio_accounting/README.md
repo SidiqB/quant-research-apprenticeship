@@ -114,3 +114,15 @@ Run `make cpp-future-invariance`: 340 paired decision comparisons and 360 Decima
 pass across selected valid futures. Three leaking controls and one constant-rule control
 are detected. Production C++ remains unchanged; arbitrary histories are outside this test.
 L002a-d are complete; L002e adverse-fill costs is next. Personal review: Not yet reviewed.
+
+## Adverse-fill costs checked October 25
+
+Run `make cpp-adverse-fill`: seven fixed scenarios pass actual unchanged C++ order logic,
+hand accounts and independent per-share Decimal valuation. Fill 52/mark 50 gives wealth 993;
+fill 52/mark 55 gives 1023, while execution still costs 7 relative to buying two at observed 50
+with zero fee. Missing/rejected fills have null execution cost, not an invented free trade.
+Two compiled accounting mutants and one reporting-mark corruption are detected. The fixture
+validates six malformed marks separately. No new C++ syntax or general cost engine is added.
+See [teaching note](../../../research_log/2026-10-25.md) and
+[validation](../../../reports/milestone/2026-10-25-validation.md).
+Next is L002f reproduction; personal review and empirical gates remain unchanged.

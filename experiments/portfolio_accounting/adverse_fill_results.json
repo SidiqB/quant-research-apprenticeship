@@ -1,0 +1,103 @@
+{
+  "buy_sha256": "ee61bc337db0f2277acb484be8ab94b24461018943068b3cbe37c183b32950c9",
+  "cases": [
+    {
+      "cash": 697,
+      "execution_cost": 3,
+      "incremental_vs_no_trade": -3,
+      "name": "reference_fill",
+      "shares": 6,
+      "status": "filled",
+      "wealth": 997,
+      "wealth_change": -3
+    },
+    {
+      "cash": 693,
+      "execution_cost": 7,
+      "incremental_vs_no_trade": -7,
+      "name": "adverse_fill",
+      "shares": 6,
+      "status": "filled",
+      "wealth": 993,
+      "wealth_change": -7
+    },
+    {
+      "cash": 699,
+      "execution_cost": 1,
+      "incremental_vs_no_trade": -1,
+      "name": "favourable_fill",
+      "shares": 6,
+      "status": "filled",
+      "wealth": 999,
+      "wealth_change": -1
+    },
+    {
+      "cash": 693,
+      "execution_cost": 7,
+      "incremental_vs_no_trade": 3,
+      "name": "higher_mark",
+      "shares": 6,
+      "status": "filled",
+      "wealth": 1023,
+      "wealth_change": 23
+    },
+    {
+      "cash": 693,
+      "execution_cost": 7,
+      "incremental_vs_no_trade": -9,
+      "name": "lower_mark",
+      "shares": 6,
+      "status": "filled",
+      "wealth": 987,
+      "wealth_change": -13
+    },
+    {
+      "cash": 800,
+      "execution_cost": null,
+      "incremental_vs_no_trade": 0,
+      "name": "missing_fill",
+      "shares": 4,
+      "status": "unresolved",
+      "wealth": 1020,
+      "wealth_change": 20
+    },
+    {
+      "cash": 800,
+      "execution_cost": null,
+      "incremental_vs_no_trade": 0,
+      "name": "unaffordable_fill",
+      "shares": 4,
+      "status": "rejected_by_model",
+      "wealth": 1020,
+      "wealth_change": 20
+    }
+  ],
+  "controls": [
+    {
+      "compiled": true,
+      "detected": "Hand account differs: reference_fill",
+      "name": "omitted_fee"
+    },
+    {
+      "compiled": true,
+      "detected": "Hand account differs: adverse_fill",
+      "name": "observed_price_debit"
+    },
+    {
+      "compiled": false,
+      "detected": "Hand valuation differs: adverse_fill",
+      "name": "fill_used_as_mark"
+    }
+  ],
+  "data_kind": "synthetic_fixed_scenarios",
+  "fixture_sha256": "16a661f3116c9e6d75c2a6d7868167298c4d4546de36eb59820eab4ac662d5e2",
+  "fresh_cpp_builds": 3,
+  "hand_reconciliations": 7,
+  "invalid_marks_rejected": 6,
+  "output_sha256": "516622fde2941d32f549292e6f8a1db4c697ce6b86ae07d64a2d57560c1681d3",
+  "runs_per_build": 2,
+  "scope": "Selected fixed buys; no real execution calibration or profitability claim",
+  "source_sha256": "ac1eefd2b07556146f7580971238c425d2d41eb308aba894abb37c45df67afb1",
+  "study_date": "2026-10-25",
+  "task": "L002e"
+}

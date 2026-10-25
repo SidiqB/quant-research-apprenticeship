@@ -4,11 +4,12 @@ Supersedes unfinished date assignments in BACKLOG.md from 5 October; completed e
 Use QUANT_CURRICULUM.md as scope and pacing authority. Preserve old Q/C IDs as dependencies, not additional daily work.
 First step: C003a whole-year text parsing; C001/C002 are already complete. Retain Q004a/Q005b before empirical use.
 
-## Current dispatch - October 24
+## Current dispatch - October 25
 
-L002a-d are integrated; next new lesson is L002e adverse-fill costs, followed by L002f
-reproduction. Earlier dated dispatch paragraphs are historical. No pending lesson remains
-from October 23. Keep foundation and empirical gates; do not skip ahead to trend or pairs.
+L002a-e are integrated; next new lesson is L002f reproduction and consolidation.
+Earlier dated dispatch paragraphs are historical. No earlier pending lesson remains.
+Keep foundation and empirical gates; do not skip ahead to trend or pairs. Sunday synthesis
+is separate: morning draw 3, one new commit planned, two slots remain after that commit.
 
 ## October 4 weekly evidence-based refinement
 
@@ -115,8 +116,8 @@ No input blocks synthetic continuation; lawful access/source evidence is needed 
 | 2026-10-21 | L002b delayed-event contract | Define one order and event ordering | Known inputs, fee and missing-fill policy before implementation; verified note | Studied October 22; integrated October 23 |
 | 2026-10-22 | L002c fixed delayed order | Implement one bounded C++ event trace | Hand-known output; only necessary new syntax explained; verified note | Studied October 23; integrated October 24 |
 | 2026-10-23 | L002d future-price invariance | Mutate later prices independently | Earlier decision unchanged; later fill can change; detect leaking control; verified note | Done October 24: selected grid and four detected controls |
-| 2026-10-24 | L002e adverse fill | Explain one timing/cost failure scenario | Hand reconciliation; no assumed execution at decision mark; verified note | Next learning October 25; dependent on completed L002d |
-| 2026-10-25 | L002f timing readiness | Reproduce and consolidate; weekly synthesis separate | Repeat bounded trace; record gaps; no trend completion inferred; verified note | Planned; conditional on previous prerequisite |
+| 2026-10-24 | L002e adverse fill | Explain one timing/cost failure scenario | Hand reconciliation; no assumed execution at decision mark; verified note | Done October 25: seven cost reconciliations and three detected controls |
+| 2026-10-25 | L002f timing readiness | Reproduce and consolidate; weekly synthesis separate | Repeat bounded trace; record gaps; no trend completion inferred; verified note | Next learning October 26 after L002e; no catch-up workload |
 | 2026-10-26 | Statistical arbitrage I | Explain intuition and hand-work one example | Worked example, relevant checks and verified note; Correlation is not cointegration | Planned |
 | 2026-10-27 | Statistical arbitrage I | Derive the minimal model; define inputs and units | Worked example, relevant checks and verified note; Correlation is not cointegration | Planned |
 | 2026-10-28 | Statistical arbitrage I | Implement one small C++ function or extension | Worked example, relevant checks and verified note; Correlation is not cointegration | Planned |
@@ -363,3 +364,20 @@ this bounded scope; next is L002e adverse-fill costs, then L002f reproduction. N
 family or production C++ syntax was added. C003b/C004/C005/Q011-13/Q004a/Q005b remain gates;
 trend/later windows stay conditional. Personal review: Not yet reviewed. No input blocks
 synthetic work. Shared draw two funds two independent units; no extra lesson to fill it.
+
+## L002e adverse-fill costs - 25 October
+
+Seven fixed scenarios reconcile unchanged C++ delayed orders with hand accounts and Decimal
+per-share wealth. At fill 52/mark 50, wealth 993 reflects four units of price slippage plus fee 3;
+at mark 55, wealth 1023 includes 20 from the original holding and 3 net from the new trade.
+The same-quantity observed-price/zero-fee benchmark remains seven units higher. Missing and
+unaffordable fills preserve state; execution cost is null rather than an invented free fill.
+Two fresh complete replays agree. Two compiled C++ mutants and one wrong-mark fixture are
+detected; six invalid marks and actual -O are rejected. make cpp-adverse-fill joins make check.
+Full checks and the four-page teaching PDF pass. No production C++ syntax or market claim added.
+
+L002a-e are complete; next learning is L002f reproduction/consolidation. Earlier dated dispatch
+paragraphs remain historical. C003b/C004/C005/Q011-13/Q004a/Q005b and conditional strategy windows
+remain. Personal review: Not yet reviewed. Draw 3; one coherent daily unit, no unintegrated prior
+lesson or artificial additional commit. Sunday synthesis is separate and shares the allowance.
+No input blocks synthetic continuation; lawful source evidence is required before real data.

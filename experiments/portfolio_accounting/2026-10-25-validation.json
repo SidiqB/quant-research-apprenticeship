@@ -1,0 +1,99 @@
+{
+  "task": "L002e",
+  "study_date": "2026-10-25",
+  "recorded_at": "2026-10-25T10:05:17.581163+00:00",
+  "baseline": "680d3e24716df4f257c2078ef1ade401c4a881d7",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "inputs": [
+    {
+      "path": "cpp/projects/portfolio_accounting/validated_buy.cpp",
+      "bytes": 1008,
+      "sha256": "ee61bc337db0f2277acb484be8ab94b24461018943068b3cbe37c183b32950c9"
+    },
+    {
+      "path": "cpp/projects/portfolio_accounting/delayed_order.cpp",
+      "bytes": 1805,
+      "sha256": "ac1eefd2b07556146f7580971238c425d2d41eb308aba894abb37c45df67afb1"
+    },
+    {
+      "path": "scripts/verify_future_invariance.py",
+      "bytes": 8450,
+      "sha256": "737f8df152432c7e1c7e6f76dfc48d7f87db153a2ca9dca699efdec19aba7cd8"
+    },
+    {
+      "path": "scripts/verify_event_contract.py",
+      "bytes": 4940,
+      "sha256": "30be26bcfb8bfbd38ad447cbd0ebb407c88eea99fb6f7f76e4ae820c94b2d27d"
+    },
+    {
+      "path": "scripts/verify_adverse_fill.py",
+      "bytes": 5872,
+      "sha256": "05e8a9d9aa276e93e0e98c50e44d0bd24f93cfdfb06c960cd02b25dff46559c4"
+    },
+    {
+      "path": "experiments/portfolio_accounting/adverse_fill_cases.json",
+      "bytes": 3260,
+      "sha256": "16a661f3116c9e6d75c2a6d7868167298c4d4546de36eb59820eab4ac662d5e2"
+    },
+    {
+      "path": "experiments/portfolio_accounting/adverse_fill_results.json",
+      "bytes": 2613,
+      "sha256": "b2d33bac2c4e58af74c25206106bc5e1c1ab7931c88990f9e2e438ec86d2644b"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 7719,
+      "sha256": "3e38d06e35aca4891e2991d44aff9c18447722886deab4cc4f738015c2ac0006"
+    },
+    {
+      "path": "research_log/2026-10-25.md",
+      "bytes": 12411,
+      "sha256": "33ad6e8edfd15a0ad664525b20964dbfa6f27f911b48d0bcf35d6d08eec53e3b"
+    },
+    {
+      "path": "reports/daily/2026-10-25-learning-note.pdf",
+      "bytes": 13097,
+      "sha256": "957b5387b97e085cba3be46df546e37a9c724117f66801ab6d80b6dbf3ea7eed"
+    },
+    {
+      "path": "reports/milestone/2026-10-25-validation.md",
+      "bytes": 5154,
+      "sha256": "1f1ff91f4c7084acabd3796fbec9abebfabe17500aa91ac7069818a767157a9d"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "bytes": 274,
+      "sha256": "767df194abce2c07fbb9d0ed82e495c76db73bfc617bcf5d595742be667330fa"
+    }
+  ],
+  "local_qa": [
+    {
+      "path": "work/run-2026-10-25/check.log",
+      "bytes": 23129,
+      "sha256": "c5169f401353cf79590681795bc2dd11952d151f4551d165cf6923b36322380e"
+    },
+    {
+      "path": "work/run-2026-10-25/result-1.json",
+      "bytes": 2613,
+      "sha256": "b2d33bac2c4e58af74c25206106bc5e1c1ab7931c88990f9e2e438ec86d2644b"
+    },
+    {
+      "path": "work/run-2026-10-25/result-2.json",
+      "bytes": 2613,
+      "sha256": "b2d33bac2c4e58af74c25206106bc5e1c1ab7931c88990f9e2e438ec86d2644b"
+    },
+    {
+      "path": "work/run-2026-10-25/daily-pdf-audit.json",
+      "bytes": 112,
+      "sha256": "e4f3865c884814b11fe20deff0b196a56ba32bc9357c06ebddc2cd1d6aa73978"
+    },
+    {
+      "path": "work/run-2026-10-25/render.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "pdf_visual_review": "All four final pages inspected; no defects",
+  "make_check_exit_code": 0,
+  "personal_review": "Not yet reviewed"
+}

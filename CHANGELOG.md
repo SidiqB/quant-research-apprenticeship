@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-10-25
+
+Added L002e adverse-fill fixtures, cost/wealth verifier, archived results and Make check.
+Seven hand/Decimal reconciliations, two compiled wrong controls, one reporting-mark control
+and six invalid marks pass; exact fresh replays and full checks pass. Added the verified
+four-page teaching note/PDF, validation and updated progress to L002f reproduction.
+One coherent unit uses one of the three shared slots; no extra lesson or artificial split.
+Personal review and empirical gates remain unchanged.
+
 ## 2026-10-20
 
 Integrated the October 19 L001f fresh accounting reproduction after original input/artifact

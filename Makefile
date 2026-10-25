@@ -200,3 +200,9 @@ cpp-future-invariance:
 	$(PYTHON) scripts/verify_future_invariance.py
 
 cpp-check: cpp-future-invariance
+
+.PHONY: cpp-adverse-fill
+cpp-adverse-fill:
+	$(PYTHON) scripts/verify_adverse_fill.py
+
+cpp-check: cpp-adverse-fill

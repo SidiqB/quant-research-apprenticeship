@@ -304,3 +304,20 @@ this bounded scope; next is L002e adverse-fill costs, then L002f reproduction. N
 family or production C++ syntax was added. C003b/C004/C005/Q011-13/Q004a/Q005b remain gates;
 trend/later windows stay conditional. Personal review: Not yet reviewed. No input blocks
 synthetic work. Shared draw two funds two independent units; no extra lesson to fill it.
+
+## L002e adverse-fill costs - 25 October
+
+Seven fixed scenarios reconcile unchanged C++ delayed orders with hand accounts and Decimal
+per-share wealth. At fill 52/mark 50, wealth 993 reflects four units of price slippage plus fee 3;
+at mark 55, wealth 1023 includes 20 from the original holding and 3 net from the new trade.
+The same-quantity observed-price/zero-fee benchmark remains seven units higher. Missing and
+unaffordable fills preserve state; execution cost is null rather than an invented free fill.
+Two fresh complete replays agree. Two compiled C++ mutants and one wrong-mark fixture are
+detected; six invalid marks and actual -O are rejected. make cpp-adverse-fill joins make check.
+Full checks and the four-page teaching PDF pass. No production C++ syntax or market claim added.
+
+L002a-e are complete; next learning is L002f reproduction/consolidation. Earlier dated dispatch
+paragraphs remain historical. C003b/C004/C005/Q011-13/Q004a/Q005b and conditional strategy windows
+remain. Personal review: Not yet reviewed. Draw 3; one coherent daily unit, no unintegrated prior
+lesson or artificial additional commit. Sunday synthesis is separate and shares the allowance.
+No input blocks synthetic continuation; lawful source evidence is required before real data.
