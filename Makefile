@@ -206,3 +206,11 @@ cpp-adverse-fill:
 	$(PYTHON) scripts/verify_adverse_fill.py
 
 cpp-check: cpp-adverse-fill
+
+.PHONY: cpp-drawdown
+cpp-drawdown:
+	mkdir -p build/cpp/drawdown
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/drawdown/test_drawdown.cpp -o build/cpp/drawdown/test_drawdown
+	./build/cpp/drawdown/test_drawdown
+
+cpp-check: cpp-drawdown
