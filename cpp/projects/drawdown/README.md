@@ -2,7 +2,7 @@
 
 This small exercise measures the largest observed percentage fall from a previous wealth peak. For 100, 80, 120, 60, 130 the maximum drawdown is 50%: the fall from 120 to 60 remains the worst even after recovery.
 
-Scan once, updating the running peak and the largest `1 - wealth / peak`. Runtime is O(n); additional working memory is O(1). Inputs must be nonempty, finite and strictly positive. The return value is a fraction, not a percentage.
+Scan once, updating the running peak and the largest `(peak - wealth) / peak`. Runtime is O(n); additional working memory is O(1). Inputs must be nonempty, finite and strictly positive. The return value is a fraction, not a percentage.
 
 Run from the repository root:
 
@@ -15,3 +15,5 @@ Tests cover recovery, monotonic paths, a single observation, invalid inputs and 
 ## Independent validation
 
 `make cpp-drawdown-oracle` compares the linear algorithm against an independent quadratic calculation on 1,000 reproducible generated positive wealth paths. It also verifies invariance under a currency-unit rescaling and preservation of historical drawdown after a new high. The oracle enumerates all earlier/later pairs rather than maintaining a running peak, making it useful for detecting errors in the production scan. Generated cases supplement the explicit boundary tests; they do not prove correctness for all floating-point inputs.
+
+Subtract before dividing to retain relative accuracy for tiny losses near a peak. Because both values are positive and the peak is at least the current value, this subtraction cannot overflow. An adjacent-double regression checks this case using relative error; an absolute tolerance alone would hide it.

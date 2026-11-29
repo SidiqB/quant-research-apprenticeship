@@ -3,11 +3,17 @@
 #include <limits>
 
 int main() {
+    // Adjacent large values expose cancellation in 1 - value / peak.
+    const double peak = 3.0;
+    const double below = std::nextafter(peak, 0.0);
+    const double expected = (peak - below) / peak;
+    assert(std::abs(maximum_drawdown({peak, below}) / expected - 1.0) < 1e-12);
+
     assert(maximum_drawdown({100.0}) == 0.0);
     assert(maximum_drawdown({100.0, 120.0, 150.0}) == 0.0);
     assert(std::abs(maximum_drawdown({100.0, 80.0, 120.0, 60.0, 130.0}) - 0.5) < 1e-12);
     assert(std::abs(maximum_drawdown({100.0, 90.0, 80.0}) - 0.2) < 1e-12);
-    // Division before subtraction avoids overflow for extreme finite wealth.
+    // Subtracting ordered positive wealth cannot overflow.
     assert(maximum_drawdown({1e308, 5e307}) == 0.5);
     for (const auto& invalid : std::vector<std::vector<double>>{
              {}, {0.0}, {-1.0}, {100.0, 0.0},

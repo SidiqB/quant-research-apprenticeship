@@ -13,7 +13,7 @@ inline double maximum_drawdown(const std::vector<double>& wealth) {
         if (!std::isfinite(value) || value <= 0.0)
             throw std::invalid_argument("wealth must be finite and positive");
         peak = std::max(peak, value);
-        worst = std::max(worst, 1.0 - value / peak);
+        worst = std::max(worst, (peak - value) / peak);
     }
     return worst;
 }
