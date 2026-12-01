@@ -222,3 +222,8 @@ cpp-drawdown-oracle:
 	./build/cpp/drawdown/test_oracle
 
 cpp-check: cpp-drawdown-oracle
+
+.PHONY: cpp-drawdown-cli
+cpp-drawdown-cli:
+	mkdir -p build/cpp/drawdown
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/drawdown/main.cpp -o build/cpp/drawdown/drawdown

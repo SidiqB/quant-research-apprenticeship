@@ -17,3 +17,13 @@ Tests cover recovery, monotonic paths, a single observation, invalid inputs and 
 `make cpp-drawdown-oracle` compares the linear algorithm against an independent quadratic calculation on 1,000 reproducible generated positive wealth paths. It also verifies invariance under a currency-unit rescaling and preservation of historical drawdown after a new high. The oracle enumerates all earlier/later pairs rather than maintaining a running peak, making it useful for detecting errors in the production scan. Generated cases supplement the explicit boundary tests; they do not prove correctness for all floating-point inputs.
 
 Subtract before dividing to retain relative accuracy for tiny losses near a peak. Because both values are positive and the peak is at least the current value, this subtraction cannot overflow. An adjacent-double regression checks this case using relative error; an absolute tolerance alone would hide it.
+
+## Try your own wealth path
+
+Build with `make cpp-drawdown-cli`, then run:
+
+```sh
+printf '100 80 120 60 130\n' | build/cpp/drawdown/drawdown
+```
+
+The output is `0.5`, a fraction (50%). Input is whitespace-separated positive finite numbers, not CSV. Invalid tokens, empty input and nonpositive/nonfinite values produce an error on standard error and exit status 2 without a result. The tool reads the supplied path into memory; it is intended for small learning examples.
