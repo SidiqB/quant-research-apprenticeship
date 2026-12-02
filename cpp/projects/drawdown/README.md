@@ -26,4 +26,6 @@ Build with `make cpp-drawdown-cli`, then run:
 printf '100 80 120 60 130\n' | build/cpp/drawdown/drawdown
 ```
 
-The output is `0.5`, a fraction (50%). Input is whitespace-separated positive finite numbers, not CSV. Invalid tokens, empty input and nonpositive/nonfinite values produce an error on standard error and exit status 2 without a result. The tool reads the supplied path into memory; it is intended for small learning examples.
+The output is `0.5`, a fraction (50%). Input is whitespace-separated positive finite numbers, not CSV. Invalid tokens, empty input and nonpositive/nonfinite values produce an error on standard error and exit status 2 without a result. The tool processes observations incrementally with constant numerical-state memory; it retains only the current input token, not the entire path.
+
+`DrawdownAccumulator` supports streaming feeds through `add(value)` and `value()`. Querying an empty accumulator throws. Rejected observations leave the previous state intact. The vector API delegates to the same accumulator; the independent quadratic oracle continues to check results. Input-token memory is still proportional to the longest token.

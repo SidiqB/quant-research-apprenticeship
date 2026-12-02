@@ -3,6 +3,21 @@
 #include <limits>
 
 int main() {
+    DrawdownAccumulator stream;
+    bool empty_rejected = false;
+    try { (void) stream.value(); }
+    catch (const std::invalid_argument&) { empty_rejected = true; }
+    assert(empty_rejected);
+    stream.add(100.0);
+    stream.add(80.0);
+    const double before = stream.value();
+    try { stream.add(-1.0); assert(false); }
+    catch (const std::invalid_argument&) {}
+    assert(stream.value() == before);
+    stream.add(120.0);
+    stream.add(60.0);
+    assert(stream.value() == 0.5);
+
     // Adjacent large values expose cancellation in 1 - value / peak.
     const double peak = 3.0;
     const double below = std::nextafter(peak, 0.0);
