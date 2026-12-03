@@ -227,3 +227,11 @@ cpp-check: cpp-drawdown-oracle
 cpp-drawdown-cli:
 	mkdir -p build/cpp/drawdown
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/drawdown/main.cpp -o build/cpp/drawdown/drawdown
+
+.PHONY: cpp-lagged-mean
+cpp-lagged-mean:
+	mkdir -p build/cpp/lagged_mean
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/lagged_mean/test.cpp -o build/cpp/lagged_mean/test
+	./build/cpp/lagged_mean/test
+
+cpp-check: cpp-lagged-mean
