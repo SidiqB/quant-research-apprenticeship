@@ -235,3 +235,11 @@ cpp-lagged-mean:
 	./build/cpp/lagged_mean/test
 
 cpp-check: cpp-lagged-mean
+
+.PHONY: cpp-lagged-mean-oracle
+cpp-lagged-mean-oracle:
+	mkdir -p build/cpp/lagged_mean
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/lagged_mean/test_oracle.cpp -o build/cpp/lagged_mean/test_oracle
+	./build/cpp/lagged_mean/test_oracle
+
+cpp-check: cpp-lagged-mean-oracle

@@ -5,3 +5,7 @@ This C++17 exercise separates feature construction from arrival of a new observa
 Run `make cpp-lagged-mean` from the repository root. Tests cover warm-up, window expiry, current-observation isolation, one-observation windows and invalid-input state preservation.
 
 Inputs are finite positive values up to 1e12. A zero window is rejected. This simple implementation recomputes the mean in O(window) time with O(window) storage to avoid accumulated subtract/add drift. Rounding remains possible. Observation order is caller-controlled; there are no timestamps, missing-data rules or execution model. This is a feature-building lesson, not evidence that a moving-average strategy earns money. Correct lagging alone cannot prevent all backtest leakage.
+
+## Independent window audit
+
+`make cpp-lagged-mean-oracle` checks 4,000 observations across window sizes 1, 2, 7 and 31. A separate long-double sum over explicit preceding indices checks the incremental object's output, including every warm-up transition and repeated window expiry. Four invalid observations are injected before each valid observation to verify rejection does not silently advance history. A fixed seed makes failures reproducible. These tests cover sampled paths, not every possible input or allocation failure.
