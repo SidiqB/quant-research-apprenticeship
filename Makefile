@@ -243,3 +243,9 @@ cpp-lagged-mean-oracle:
 	./build/cpp/lagged_mean/test_oracle
 
 cpp-check: cpp-lagged-mean-oracle
+
+.PHONY: cpp-drawdown-cli-check
+cpp-drawdown-cli-check: cpp-drawdown-cli
+	$(PYTHON) cpp/projects/drawdown/test_cli.py
+
+cpp-check: cpp-drawdown-cli-check
