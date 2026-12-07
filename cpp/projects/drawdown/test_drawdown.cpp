@@ -1,3 +1,7 @@
+#ifdef NDEBUG
+#error "These tests require assertions; remove -DNDEBUG from test compiler flags."
+#endif
+
 #include "drawdown.hpp"
 #include <cassert>
 #include <limits>
