@@ -249,3 +249,7 @@ cpp-drawdown-cli-check: cpp-drawdown-cli
 	$(PYTHON) cpp/projects/drawdown/test_cli.py
 
 cpp-check: cpp-drawdown-cli-check
+
+.PHONY: cpp-sanitizers
+cpp-sanitizers:
+	CXX="$(CXX)" sh scripts/check_cpp_sanitizers.sh

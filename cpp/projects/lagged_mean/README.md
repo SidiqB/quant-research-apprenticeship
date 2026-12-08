@@ -11,3 +11,7 @@ Inputs are finite positive values up to 1e12. A zero window is rejected. This si
 `make cpp-lagged-mean-oracle` checks 4,000 observations across window sizes 1, 2, 7 and 31. A separate long-double sum over explicit preceding indices checks the incremental object's output, including every warm-up transition and repeated window expiry. Four invalid observations are injected before each valid observation to verify rejection does not silently advance history. A fixed seed makes failures reproducible. These tests cover sampled paths, not every possible input or allocation failure.
 
 These assertion-based tests deliberately reject builds with `NDEBUG` defined. Such a build would remove checks and even observation calls inside assertions, allowing a misleading successful run. Use test compiler flags without `-DNDEBUG`; this restriction applies to the test programs, not the library.
+
+## Runtime memory and undefined-behavior checks
+
+`make cpp-sanitizers` builds and runs both drawdown and lagged-mean test programs with AddressSanitizer and UndefinedBehaviorSanitizer. It uses isolated temporary binaries and removes them afterward, so ordinary builds are unaffected. A compiler supporting these sanitizers is required; unsupported toolchains fail visibly. These checks exercise the existing cases and do not prove that every execution is safe.
