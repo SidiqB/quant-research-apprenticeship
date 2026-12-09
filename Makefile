@@ -253,3 +253,11 @@ cpp-check: cpp-drawdown-cli-check
 .PHONY: cpp-sanitizers
 cpp-sanitizers:
 	CXX="$(CXX)" sh scripts/check_cpp_sanitizers.sh
+
+.PHONY: cpp-turnover-costs
+cpp-turnover-costs:
+	mkdir -p build/cpp/turnover_costs
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/turnover_costs/test.cpp -o build/cpp/turnover_costs/test
+	./build/cpp/turnover_costs/test
+
+cpp-check: cpp-turnover-costs
