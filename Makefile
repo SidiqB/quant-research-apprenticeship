@@ -269,3 +269,11 @@ cpp-drift-cost-example:
 	./build/cpp/turnover_costs/drift_example
 
 cpp-check: cpp-drift-cost-example
+
+.PHONY: cpp-turnover-oracle
+cpp-turnover-oracle:
+	mkdir -p build/cpp/turnover_costs
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/turnover_costs/test_oracle.cpp -o build/cpp/turnover_costs/test_oracle
+	./build/cpp/turnover_costs/test_oracle
+
+cpp-check: cpp-turnover-oracle

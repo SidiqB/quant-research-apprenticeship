@@ -11,3 +11,5 @@ This is a first-order cost estimate, not a self-financing execution solver. It e
 Run `make cpp-drift-cost-example`. Start with 50 currency units in each asset. If the first gains 50% and the second is flat, holdings become 75 and 50: wealth 125, weights 60% and 40%. Returning to 50/50 means selling 12.5 and buying 12.5, trading 25 in total. At 10 basis points per traded unit the first-order fee is 0.025. Comparing the unchanged target with yesterday's target incorrectly reports zero cost.
 
 The executable checks the weight-based result against the independent holdings calculation, using explicit runtime checks that remain active in release builds. This assumes fee-free target notionals before subtracting the estimated fee; it does not solve the small adjustment needed for exactly self-financing post-fee weights.
+
+`make cpp-turnover-oracle` audits 1,000 deterministic eight-asset portfolios against an independent integer-holdings notional calculation. Residual cash varies between cases. It also checks linear scaling in fee rates and invariance under consistent asset reordering. Tests use a fixed reference wealth and do not validate a post-fee execution solver.
