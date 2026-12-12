@@ -13,3 +13,5 @@ Run `make cpp-drift-cost-example`. Start with 50 currency units in each asset. I
 The executable checks the weight-based result against the independent holdings calculation, using explicit runtime checks that remain active in release builds. This assumes fee-free target notionals before subtracting the estimated fee; it does not solve the small adjustment needed for exactly self-financing post-fee weights.
 
 `make cpp-turnover-oracle` audits 1,000 deterministic eight-asset portfolios against an independent integer-holdings notional calculation. Residual cash varies between cases. It also checks linear scaling in fee rates and invariance under consistent asset reordering. Tests use a fixed reference wealth and do not validate a post-fee execution solver.
+
+Weight totals and traded notional use compensated summation to reduce accumulated rounding error. A regression with one million equal weights checks that a fully invested portfolio is not falsely rejected by the total-weight tolerance. Compensation reduces error but does not make floating-point arithmetic exact; do not compile this calculation with reassociation options such as `-ffast-math`.
