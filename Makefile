@@ -277,3 +277,11 @@ cpp-turnover-oracle:
 	./build/cpp/turnover_costs/test_oracle
 
 cpp-check: cpp-turnover-oracle
+
+.PHONY: cpp-online-variance
+cpp-online-variance:
+	mkdir -p build/cpp/online_variance
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/online_variance/test.cpp -o build/cpp/online_variance/test
+	./build/cpp/online_variance/test
+
+cpp-check: cpp-online-variance
