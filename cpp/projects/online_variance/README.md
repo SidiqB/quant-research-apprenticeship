@@ -5,3 +5,7 @@ Run `make cpp-online-variance`. This C++17 exercise updates a count, mean and su
 For 1, 2, 3, 4, 5 the sample variance is 2.5. Adding a constant offset should not change it; the test repeats the example with an offset of 1e12, a case that is awkward for subtracting two large raw moments. Constant data have zero variance. Fewer than two observations are rejected.
 
 The educational domain is finite observations with magnitude at most 1e100 and at most one billion observations. These bounds keep intermediate magnitudes within double range; they do not eliminate rounding. Rejected observations leave state unchanged. The estimator is not rolling, weighted or annualised, and no claim of unbiasedness is made for dependent financial returns. Units are the square of the input units. This is not a volatility forecast.
+
+## Independent reference calculation
+
+`make cpp-variance-oracle` checks 100 deterministic streams of 200 bounded integers. Every prefix after the first observation is compared against `(n*sum(x*x)-sum(x)*sum(x))/(n*(n-1))`, whose numerator is computed exactly in 64-bit integer arithmetic for these bounds. It also checks that multiplying inputs by eight multiplies variance by 64, and that a single sample is rejected. The integer formula is a test oracle only: using raw floating-point moments in production can suffer cancellation, and larger integer ranges could overflow.

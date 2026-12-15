@@ -285,3 +285,11 @@ cpp-online-variance:
 	./build/cpp/online_variance/test
 
 cpp-check: cpp-online-variance
+
+.PHONY: cpp-variance-oracle
+cpp-variance-oracle:
+	mkdir -p build/cpp/online_variance
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/online_variance/test_oracle.cpp -o build/cpp/online_variance/test_oracle
+	./build/cpp/online_variance/test_oracle
+
+cpp-check: cpp-variance-oracle
