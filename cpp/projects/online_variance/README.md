@@ -9,3 +9,7 @@ The educational domain is finite observations with magnitude at most 1e100 and a
 ## Independent reference calculation
 
 `make cpp-variance-oracle` checks 100 deterministic streams of 200 bounded integers. Every prefix after the first observation is compared against `(n*sum(x*x)-sum(x)*sum(x))/(n*(n-1))`, whose numerator is computed exactly in 64-bit integer arithmetic for these bounds. It also checks that multiplying inputs by eight multiplies variance by 64, and that a single sample is rejected. The integer formula is a test oracle only: using raw floating-point moments in production can suffer cancellation, and larger integer ranges could overflow.
+
+## Combining batches
+
+`merge(other)` combines the count, mean and squared-deviation state of disjoint batches without storing observations. It includes the between-batch mean difference; simply averaging batch variances is incorrect. Empty batches are identities. Merging an object with itself deliberately duplicates its observations. Overlapping batches therefore double-count data: callers must track batch membership. Tests compare every split of a fixed batch with sequential processing and check the count limit without allocating a large data set. Floating-point results can depend slightly on merge order.

@@ -17,6 +17,21 @@ public:
         mean_ += delta / static_cast<double>(count_);
         m2_ += delta * (x - mean_);
     }
+    // Combine disjoint batches; empty batches are identities.
+    void merge(const OnlineVariance& other) {
+        if (other.count_ == 0) return;
+        if (other.count_ > 1000000000 - count_)
+            throw std::length_error("observation limit reached");
+        if (count_ == 0) { *this = other; return; }
+        const std::size_t combined = count_ + other.count_;
+        const double delta = other.mean_ - mean_;
+        const double ratio = static_cast<double>(other.count_) / combined;
+        const double combined_m2 = m2_ + other.m2_ +
+            delta * delta * (static_cast<double>(count_) * ratio);
+        mean_ += delta * ratio;
+        m2_ = combined_m2;
+        count_ = combined;
+    }
     double sample_variance() const {
         if (count_ < 2) throw std::logic_error("at least two observations required");
         return m2_ / static_cast<double>(count_ - 1);

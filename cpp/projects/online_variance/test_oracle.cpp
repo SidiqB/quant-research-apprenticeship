@@ -7,6 +7,28 @@
 #include <random>
 
 int main() {
+    // Exercise every partition of a fixed batch against the sequential result.
+    for (int split = 0; split <= 20; ++split) {
+        OnlineVariance left, right, whole;
+        for (int i = 0; i < 20; ++i) {
+            const double x = i * i - 50.0;
+            whole.add(x);
+            (i < split ? left : right).add(x);
+        }
+        left.merge(right);
+        assert(std::abs(left.sample_variance() - whole.sample_variance()) < 1e-9);
+    }
+    OnlineVariance doubled;
+    doubled.add(1); doubled.add(3);
+    doubled.merge(doubled); // Equivalent to the multiset 1,3,1,3.
+    assert(std::abs(doubled.sample_variance() - 4.0 / 3.0) < 1e-12);
+    OnlineVariance at_limit;
+    at_limit.add(1);
+    for (int i = 0; i < 29; ++i) at_limit.merge(at_limit);
+    bool rejected = false;
+    try { at_limit.merge(at_limit); }
+    catch (const std::length_error&) { rejected = true; }
+    assert(rejected && at_limit.sample_variance() == 0);
     std::mt19937 rng(20261215);
     for (int trial = 0; trial < 100; ++trial) {
         OnlineVariance stream, scaled;
