@@ -13,3 +13,9 @@ The educational domain is finite observations with magnitude at most 1e100 and a
 ## Combining batches
 
 `merge(other)` combines the count, mean and squared-deviation state of disjoint batches without storing observations. It includes the between-batch mean difference; simply averaging batch variances is incorrect. Empty batches are identities. Merging an object with itself deliberately duplicates its observations. Overlapping batches therefore double-count data: callers must track batch membership. Tests compare every split of a fixed batch with sequential processing and check the count limit without allocating a large data set. Floating-point results can depend slightly on merge order.
+
+## Why averaging batch variances fails
+
+Run `make cpp-variance-batch-example`. Batches [1, 3] and [9, 11] each have sample variance 2, but their means differ. The combined mean is 6, and squared deviations total 68, so combined sample variance is 68/3, about 22.666667. Averaging the batch variances gives 2 and discards variation between batch means. The executable verifies the merge against this independent calculation using runtime checks active in release builds.
+
+The same issue arises when summarising data partitions: retain counts, means and squared-deviation state, and combine disjoint partitions. A variance alone is insufficient to reconstruct the combined result.

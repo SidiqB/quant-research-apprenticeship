@@ -293,3 +293,11 @@ cpp-variance-oracle:
 	./build/cpp/online_variance/test_oracle
 
 cpp-check: cpp-variance-oracle
+
+.PHONY: cpp-variance-batch-example
+cpp-variance-batch-example:
+	mkdir -p build/cpp/online_variance
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/online_variance/batch_example.cpp -o build/cpp/online_variance/batch_example
+	./build/cpp/online_variance/batch_example
+
+cpp-check: cpp-variance-batch-example
