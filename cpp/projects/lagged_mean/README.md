@@ -14,4 +14,4 @@ These assertion-based tests deliberately reject builds with `NDEBUG` defined. Su
 
 ## Runtime memory and undefined-behavior checks
 
-`make cpp-sanitizers` builds and runs both drawdown and lagged-mean test programs with AddressSanitizer and UndefinedBehaviorSanitizer. It uses isolated temporary binaries and removes them afterward, so ordinary builds are unaffected. A compiler supporting these sanitizers is required; unsupported toolchains fail visibly. These checks exercise the existing cases and do not prove that every execution is safe.
+`make cpp-sanitizers` builds and runs the drawdown, lagged-mean, turnover-cost and online-variance test programs with AddressSanitizer and UndefinedBehaviorSanitizer. It uses isolated temporary binaries and removes them afterward, so ordinary builds are unaffected. A compiler supporting these sanitizers is required; unsupported toolchains fail visibly. These checks exercise the existing cases and do not prove that every execution is safe.

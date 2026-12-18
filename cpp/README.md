@@ -16,6 +16,6 @@ For each project, read its input contract before changing code. Predict one resu
 
 `make cpp-check PYTHON=python3` runs the integrated C++ checks, including older Python-driven accounting experiments. Some checks generate local experiment artifacts; inspect `git status` afterward rather than committing generated files indiscriminately.
 
-`make cpp-sanitizers` currently instruments the drawdown and lagged-mean test programs only. It requires compiler support for AddressSanitizer and UndefinedBehaviorSanitizer; it is not a full-repository sanitizer pass.
+`make cpp-sanitizers` instruments every `test*.cpp` program in drawdown, lagged_mean, turnover_costs and online_variance. It requires compiler support for AddressSanitizer and UndefinedBehaviorSanitizer; it is not a full-repository sanitizer pass.
 
 Keep assertions enabled for test programs. Avoid `-ffast-math` when assessing numerical contracts: reassociation can invalidate compensated sums. Read individual project limitations before reusing any calculation.
