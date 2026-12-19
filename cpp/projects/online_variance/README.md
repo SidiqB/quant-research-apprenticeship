@@ -19,3 +19,7 @@ The educational domain is finite observations with magnitude at most 1e100 and a
 Run `make cpp-variance-batch-example`. Batches [1, 3] and [9, 11] each have sample variance 2, but their means differ. The combined mean is 6, and squared deviations total 68, so combined sample variance is 68/3, about 22.666667. Averaging the batch variances gives 2 and discards variation between batch means. The executable verifies the merge against this independent calculation using runtime checks active in release builds.
 
 The same issue arises when summarising data partitions: retain counts, means and squared-deviation state, and combine disjoint partitions. A variance alone is insufficient to reconstruct the combined result.
+
+## Choose the denominator explicitly
+
+`population_variance()` returns M2/n to describe the supplied observations as the complete population; `sample_variance()` returns M2/(n-1). For [1,2,3,4,5], these are 2 and 2.5. A single observation has population variance zero but insufficient data for sample variance. Empty data are rejected by both. Neither method silently chooses an estimator based on data size. The independent integer oracle checks both denominators at every eligible prefix. Choosing n-1 alone does not correct dependence, selection bias or nonstationarity in financial data.

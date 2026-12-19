@@ -48,6 +48,9 @@ int main() {
             // Exact bounded integer numerator; unlike the online recurrence.
             const std::int64_t numerator = n * squares - sum * sum;
             const double expected = static_cast<double>(numerator) / (n * (n - 1));
+            const double expected_population = static_cast<double>(numerator) / (n * n);
+            assert(std::abs(stream.population_variance() - expected_population) <=
+                   1e-10 * std::fmax(1.0, expected_population));
             const double tolerance = 1e-10 * std::fmax(1.0, expected);
             assert(std::abs(stream.sample_variance() - expected) <= tolerance);
             assert(std::abs(scaled.sample_variance() / 64 - expected) <= tolerance);

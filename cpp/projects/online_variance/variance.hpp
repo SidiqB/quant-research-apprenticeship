@@ -32,6 +32,10 @@ public:
         m2_ = combined_m2;
         count_ = combined;
     }
+    double population_variance() const {
+        if (count_ == 0) throw std::logic_error("at least one observation required");
+        return m2_ / static_cast<double>(count_);
+    }
     double sample_variance() const {
         if (count_ < 2) throw std::logic_error("at least two observations required");
         return m2_ / static_cast<double>(count_ - 1);
