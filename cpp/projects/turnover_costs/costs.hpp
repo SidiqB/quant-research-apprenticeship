@@ -1,4 +1,7 @@
 #pragma once
+#ifdef __FAST_MATH__
+#error "Turnover costs require strict floating-point semantics; disable fast-math."
+#endif
 #include <cmath>
 #include <stdexcept>
 #include <vector>
