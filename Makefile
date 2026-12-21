@@ -301,3 +301,13 @@ cpp-variance-batch-example:
 	./build/cpp/online_variance/batch_example
 
 cpp-check: cpp-variance-batch-example
+
+.PHONY: cpp-variance-cli cpp-variance-cli-check
+cpp-variance-cli:
+	mkdir -p build/cpp/online_variance
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/online_variance/main.cpp -o build/cpp/online_variance/variance
+
+cpp-variance-cli-check: cpp-variance-cli
+	$(PYTHON) cpp/projects/online_variance/test_cli.py
+
+cpp-check: cpp-variance-cli-check

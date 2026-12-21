@@ -23,3 +23,7 @@ The same issue arises when summarising data partitions: retain counts, means and
 ## Choose the denominator explicitly
 
 `population_variance()` returns M2/n to describe the supplied observations as the complete population; `sample_variance()` returns M2/(n-1). For [1,2,3,4,5], these are 2 and 2.5. A single observation has population variance zero but insufficient data for sample variance. Empty data are rejected by both. Neither method silently chooses an estimator based on data size. The independent integer oracle checks both denominators at every eligible prefix. Choosing n-1 alone does not correct dependence, selection bias or nonstationarity in financial data.
+
+## Calculate your own sequence
+
+Build with `make cpp-variance-cli`, then pipe whitespace-separated numbers into `build/cpp/online_variance/variance`. For example, `printf '1 2 3 4 5\n' | build/cpp/online_variance/variance` prints sample 2.5 and population 2. This interface requires at least two observations because it reports both measures. Invalid tokens and out-of-domain values return status 2, a diagnostic on stderr and no partial output. Run `make cpp-variance-cli-check PYTHON=python3` for the interface checks.
