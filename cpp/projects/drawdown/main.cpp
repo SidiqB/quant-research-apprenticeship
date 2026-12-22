@@ -16,6 +16,8 @@ int main() {
         if (std::cin.bad()) throw std::runtime_error("input read failed");
         const double result = wealth.value();
         std::cout << std::setprecision(17) << result << '\n';
+        std::cout.flush();
+        if (!std::cout) throw std::runtime_error("output write failed");
     } catch (const std::exception& error) {
         std::cerr << "drawdown: " << error.what() << '\n';
         return 2;

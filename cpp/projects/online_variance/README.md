@@ -27,3 +27,5 @@ The same issue arises when summarising data partitions: retain counts, means and
 ## Calculate your own sequence
 
 Build with `make cpp-variance-cli`, then pipe whitespace-separated numbers into `build/cpp/online_variance/variance`. For example, `printf '1 2 3 4 5\n' | build/cpp/online_variance/variance` prints sample 2.5 and population 2. This interface requires at least two observations because it reports both measures. Invalid tokens and out-of-domain values return status 2, a diagnostic on stderr and no partial output. Run `make cpp-variance-cli-check PYTHON=python3` for the interface checks.
+
+The CLI flushes and checks standard output before reporting success. A failed write returns status 2 with an error diagnostic, so pipelines can detect a result that was not delivered. A failed write may already have emitted part of the result; output is not transactional.

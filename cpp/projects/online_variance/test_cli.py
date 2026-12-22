@@ -1,3 +1,4 @@
+import os
 import pathlib
 import subprocess
 import unittest
@@ -5,6 +6,13 @@ import unittest
 BINARY = pathlib.Path(__file__).resolve().parents[3] / "build/cpp/online_variance/variance"
 
 class VarianceCLI(unittest.TestCase):
+    def test_output_failure(self):
+        with open(os.devnull, "rb") as sink:
+            result = subprocess.run([str(BINARY)], input="1 2 3", text=True,
+                                    stdout=sink, stderr=subprocess.PIPE, timeout=10)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("output write failed", result.stderr)
+
     def test_contract(self):
         for data, output in [("1 2 3 4 5", "sample 2.5\npopulation 2\n"),
                              ("-1\n1", "sample 2\npopulation 1\n"),

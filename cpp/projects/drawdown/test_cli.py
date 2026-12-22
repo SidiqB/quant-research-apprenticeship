@@ -1,4 +1,5 @@
 """Black-box CLI regressions; uses only Python's standard library."""
+import os
 import pathlib
 import subprocess
 import unittest
@@ -8,6 +9,13 @@ BINARY = ROOT / "build/cpp/drawdown/drawdown"
 
 
 class DrawdownCLI(unittest.TestCase):
+    def test_output_failure(self):
+        with open(os.devnull, "rb") as sink:
+            result = subprocess.run([str(BINARY)], input="1 2 3", text=True,
+                                    stdout=sink, stderr=subprocess.PIPE, timeout=10)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("output write failed", result.stderr)
+
     def invoke(self, text):
         return subprocess.run(
             [str(BINARY)], input=text, text=True, capture_output=True, timeout=10

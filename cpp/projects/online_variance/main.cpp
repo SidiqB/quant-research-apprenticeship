@@ -18,6 +18,8 @@ int main() {
         const double population = state.population_variance();
         std::cout << std::setprecision(17) << "sample " << sample
                   << "\npopulation " << population << '\n';
+        std::cout.flush();
+        if (!std::cout) throw std::runtime_error("output write failed");
     } catch (const std::exception& error) {
         std::cerr << "variance: " << error.what() << '\n';
         return 2;
