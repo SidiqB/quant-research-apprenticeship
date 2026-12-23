@@ -311,3 +311,11 @@ cpp-variance-cli-check: cpp-variance-cli
 	$(PYTHON) cpp/projects/online_variance/test_cli.py
 
 cpp-check: cpp-variance-cli-check
+
+.PHONY: cpp-compound-returns
+cpp-compound-returns:
+	mkdir -p build/cpp/compound_returns
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/compound_returns/test.cpp -o build/cpp/compound_returns/test
+	./build/cpp/compound_returns/test
+
+cpp-check: cpp-compound-returns
