@@ -319,3 +319,11 @@ cpp-compound-returns:
 	./build/cpp/compound_returns/test
 
 cpp-check: cpp-compound-returns
+
+.PHONY: cpp-compound-oracle
+cpp-compound-oracle:
+	mkdir -p build/cpp/compound_returns
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/compound_returns/test_oracle.cpp -o build/cpp/compound_returns/test_oracle
+	./build/cpp/compound_returns/test_oracle
+
+cpp-check: cpp-compound-oracle
