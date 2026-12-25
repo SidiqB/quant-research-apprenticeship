@@ -9,3 +9,25 @@ Assumes a single reinvested wealth path without external cash flows. Fees must a
 ## Independent product audit
 
 `make cpp-compound-oracle` compares 1,000 deterministic 50-period paths with direct multiplication of gross returns in `long double`. The test uses moderate returns to keep this reference well conditioned and also checks reversal and insertion of a zero return. Some platforms give `long double` no extra precision; the reference remains algorithmically independent, not an arbitrary-precision oracle. A separate case checks that later total loss dominates large preceding gains. Order invariance concerns final compounded return only: path-dependent drawdowns and trading decisions can change when returns are reordered.
+
+## Same final return, different drawdown
+
+Run `make cpp-return-path-example` from the repository root. The checked example
+connects this exercise to the drawdown accumulator. Starting with wealth 1:
+
+| Returns | Wealth after each period | Total return | Maximum drawdown |
+| --- | --- | --- | --- |
+| +25%, -20%, +25%, -20% | 1.25, 1, 1.25, 1 | 0% | 20% |
+| +25%, +25%, -20%, -20% | 1.25, 1.5625, 1.25, 1 | 0% | 36% |
+
+Both products are `(1.25 * 0.8)^2 = 1`. In the second path, two consecutive
+losses produce `1 - 0.8^2 = 36%` drawdown. Reordering returns preserves their
+final product but changes the path risk. Arithmetic average returns are +2.5%
+per period in both cases; this is not compound growth.
+
+The example includes starting wealth in drawdown and checks a first-period loss,
+so a loss before any later peak is not omitted. It uses fixed, positive-wealth
+paths, no fees or external cash flows, and period-end observations only. It is
+not a general return-to-wealth converter: ruin, overflow and intraperiod risk
+need separate treatment. Runtime checks verify the hand-calculated results
+without relying on assertions enabled by compiler flags.

@@ -327,3 +327,11 @@ cpp-compound-oracle:
 	./build/cpp/compound_returns/test_oracle
 
 cpp-check: cpp-compound-oracle
+
+.PHONY: cpp-return-path-example
+cpp-return-path-example:
+	mkdir -p build/cpp/compound_returns
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/compound_returns/path_example.cpp -o build/cpp/compound_returns/path_example
+	./build/cpp/compound_returns/path_example
+
+cpp-check: cpp-return-path-example
