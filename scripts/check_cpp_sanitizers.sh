@@ -5,9 +5,10 @@ repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 build_dir=$(mktemp -d "${TMPDIR:-/tmp}/quant-sanitizers.XXXXXX")
 trap 'rm -rf "$build_dir"' EXIT HUP INT TERM
 test_count=0
-for project in drawdown lagged_mean turnover_costs online_variance; do
+for project in drawdown lagged_mean turnover_costs online_variance compound_returns; do
   for source in "$repo_dir/cpp/projects/$project"/test*.cpp; do
     [ -f "$source" ] || { printf '%s\n' "No tests found for $project" >&2; exit 1; }
+    printf 'Checking %s\n' "${source#"$repo_dir/"}"
     "${CXX:-c++}" -std=c++17 -Wall -Wextra -Wpedantic -Werror -g -O1 \
         -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
         "$source" -o "$build_dir/test"
