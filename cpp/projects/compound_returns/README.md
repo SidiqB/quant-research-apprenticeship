@@ -31,3 +31,23 @@ paths, no fees or external cash flows, and period-end observations only. It is
 not a general return-to-wealth converter: ruin, overflow and intraperiod risk
 need separate treatment. Runtime checks verify the hand-calculated results
 without relying on assertions enabled by compiler flags.
+
+## Command-line calculator
+
+Run `make cpp-compound-cli`, then:
+
+```sh
+printf '0.1 0.1\n' | build/cpp/compound_returns/compound-return
+```
+
+This prints approximately `0.21`: a 21% total return, not 20%. Input is
+whitespace-separated fractional simple returns (0.1 means 10%, not 0.1%).
+Empty input returns zero. Each token must be a complete number in [-1, 10];
+NaN, infinity, trailing junk, and commas are rejected. A -100% return does
+not bypass validation of later values. Computation overflow is an error.
+
+Successful runs emit one number and exit 0. Invalid data or I/O errors exit 2
+with a diagnostic on stderr. Input/calculation errors emit no result; a write
+failure can occur after partial output. Values are buffered in memory, so space
+usage grows with the input. This is a teaching CLI for bounded local inputs.
+Run `make cpp-compound-cli-check PYTHON=python3` for interface regression checks.

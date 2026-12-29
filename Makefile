@@ -335,3 +335,13 @@ cpp-return-path-example:
 	./build/cpp/compound_returns/path_example
 
 cpp-check: cpp-return-path-example
+
+.PHONY: cpp-compound-cli cpp-compound-cli-check
+cpp-compound-cli:
+	mkdir -p build/cpp/compound_returns
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/compound_returns/main.cpp -o build/cpp/compound_returns/compound-return
+
+cpp-compound-cli-check: cpp-compound-cli
+	$(PYTHON) cpp/projects/compound_returns/test_cli.py
+
+cpp-check: cpp-compound-cli-check
