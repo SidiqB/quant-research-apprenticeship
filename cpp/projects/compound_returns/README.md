@@ -51,3 +51,7 @@ with a diagnostic on stderr. Input/calculation errors emit no result; a write
 failure can occur after partial output. Values are buffered in memory, so space
 usage grows with the input. This is a teaching CLI for bounded local inputs.
 Run `make cpp-compound-cli-check PYTHON=python3` for interface regression checks.
+
+Command-line arguments are rejected with exit 2. To read a file, use shell
+redirection (`build/cpp/compound_returns/compound-return < returns.txt`);
+passing a filename or return as an argument does not supply input.

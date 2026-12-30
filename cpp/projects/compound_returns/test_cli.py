@@ -30,6 +30,15 @@ class CompoundReturnCLI(unittest.TestCase):
                 self.assertEqual(result.stdout, "")
                 self.assertTrue(result.stderr.startswith("compound-return:"))
 
+    def test_arguments_rejected(self):
+        for argument in ["0.1", "--unknown", "returns.txt"]:
+            with self.subTest(argument=argument):
+                result = subprocess.run([str(BINARY), argument], input="0.2", text=True,
+                                        capture_output=True, timeout=10)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("arguments are not accepted", result.stderr)
+
     def test_output_failure(self):
         with open(os.devnull, "rb") as sink:
             result = subprocess.run([str(BINARY)], input="0.1", text=True,

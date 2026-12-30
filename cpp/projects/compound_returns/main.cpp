@@ -3,8 +3,9 @@
 #include <iostream>
 #include <string>
 
-int main() {
+int main(int argc, char**) {
     try {
+        if (argc != 1) throw std::invalid_argument("read returns from stdin; arguments are not accepted");
         std::vector<double> returns;
         std::string token;
         while (std::cin >> token) {
