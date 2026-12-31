@@ -6,6 +6,15 @@ import unittest
 BINARY = pathlib.Path(__file__).resolve().parents[3] / "build/cpp/online_variance/variance"
 
 class VarianceCLI(unittest.TestCase):
+    def test_arguments_rejected(self):
+        for argument in ["100", "--unknown", "values.txt"]:
+            with self.subTest(argument=argument):
+                result = subprocess.run([str(BINARY), argument], input="1 2 3", text=True,
+                                        capture_output=True, timeout=10)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("arguments are not accepted", result.stderr)
+
     def test_output_failure(self):
         with open(os.devnull, "rb") as sink:
             result = subprocess.run([str(BINARY)], input="1 2 3", text=True,

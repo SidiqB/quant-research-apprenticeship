@@ -3,8 +3,9 @@
 #include <iostream>
 #include <string>
 
-int main() {
+int main(int argc, char**) {
     try {
+        if (argc != 1) throw std::invalid_argument("read values from stdin; arguments are not accepted");
         DrawdownAccumulator wealth;
         std::string token;
         while (std::cin >> token) {

@@ -33,3 +33,7 @@ The output is `0.5`, a fraction (50%). Input is whitespace-separated positive fi
 Run `make cpp-drawdown-cli-check PYTHON=python3` for repeatable black-box interface tests. These check successful output, whitespace and scientific notation, a long stream, and rejection without partial output after malformed input. They use only the Python standard library and run through `cpp-check`, so the CLI contract is checked alongside the numerical implementation.
 
 The CLI flushes and checks standard output before reporting success. A failed write returns status 2 with an error diagnostic, so pipelines can detect a result that was not delivered. A failed write may already have emitted part of the result; output is not transactional.
+
+The CLI accepts values on stdin only. Positional values, filenames and flags
+are rejected with exit 2 rather than ignored. Use shell input redirection
+(`< values.txt`) to supply a file.
