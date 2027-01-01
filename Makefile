@@ -345,3 +345,11 @@ cpp-compound-cli-check: cpp-compound-cli
 	$(PYTHON) cpp/projects/compound_returns/test_cli.py
 
 cpp-check: cpp-compound-cli-check
+
+.PHONY: cpp-median
+cpp-median:
+	mkdir -p build/cpp/median
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/median/test.cpp -o build/cpp/median/test
+	./build/cpp/median/test
+
+cpp-check: cpp-median
