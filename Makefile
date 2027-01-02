@@ -353,3 +353,11 @@ cpp-median:
 	./build/cpp/median/test
 
 cpp-check: cpp-median
+
+.PHONY: cpp-median-oracle
+cpp-median-oracle:
+	mkdir -p build/cpp/median
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) cpp/projects/median/test_oracle.cpp -o build/cpp/median/test_oracle
+	./build/cpp/median/test_oracle
+
+cpp-check: cpp-median-oracle

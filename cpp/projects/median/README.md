@@ -13,3 +13,13 @@ assigned a zero. The bound keeps the middle-pair sum away from overflow.
 Floating-point rounding still applies. Complexity is O(n log n) time and O(n)
 copy storage. Input order is preserved, but no timestamps or missing-value
 policy are inferred. NaN is rejected before sorting.
+
+## Independent rank audit
+
+`make cpp-median-oracle` checks 1,000 deterministic samples of lengths 1–100.
+A 21-bin histogram over integer observations [-10, 10] locates the two central
+ranks without sorting. Reversed samples and the transformation `2*x + 3` are
+also checked. Small integers and half-integer medians are exactly representable,
+so these comparisons need no floating-point tolerance. This audit stresses
+duplicates and odd/even sample lengths; it does not establish accuracy for all
+floating-point values or replace the invalid-input tests.
